@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #007A8A;
+  --color-secondary: #4CAF50;
+  --color-accent: #F5A623;
+  --color-neutral-dark: #1A2B3C;
+  --color-bg-light: #F0F7F9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-neutral-dark bg-bg-light antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .focus\:not-sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0.5rem 1rem;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    @apply bg-primary text-white z-50;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg
+           bg-secondary text-white font-semibold transition-all duration-200
+           hover:bg-green-600 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg
+           border-2 border-primary text-primary font-semibold bg-transparent
+           transition-all duration-200 hover:bg-primary hover:text-white
+           focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+
+  .btn-teal {
+    @apply inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-lg
+           bg-primary text-white font-semibold transition-all duration-200
+           hover:bg-teal-700 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6;
+  }
+
+  .input-field {
+    @apply w-full min-h-[44px] px-4 py-2.5 rounded-lg border border-gray-300
+           bg-white text-neutral-dark placeholder:text-gray-400
+           focus:border-primary focus:ring-2 focus:ring-teal-200 transition-colors;
+  }
+
+  .table-scroll {
+    @apply overflow-x-auto;
+  }
+
+  .table-scroll table {
+    @apply min-w-full;
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.skeleton {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  @apply bg-gray-200 rounded;
+}
+
+@keyframes toast-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toast-out {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.toast-enter {
+  animation: toast-in 0.3s ease-out forwards;
+}
+
+.toast-exit {
+  animation: toast-out 0.3s ease-in forwards;
+}
